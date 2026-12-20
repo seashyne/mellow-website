@@ -7,7 +7,7 @@ title: What is Mellow?
 
 Mellow (MellowLang) is a **zero-Python, native-first programming language** built around a **permanent, copy-paste-safe Canonical Syntax (Clean `end` Edition)** — `let`, `const`, `fn`, bare block headers closed with `end` (no `:`, no `then`, no `do`, no `{}` or `;`), and `#` comments — compiled by a **Cranelift JIT/AOT machine-code backend** into **~16.7 KB** standalone executables near Rust `-O` speed.
 
-**MellowLang 3.5.0** is the current standard release.
+**MellowLang 3.6.0** is the current standard release.
 
 Canonical syntax highlights (enforced by `mellow check --strict`):
 

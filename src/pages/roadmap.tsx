@@ -12,7 +12,7 @@ export default function Roadmap(): React.JSX.Element {
             🗺️ Roadmap
           </Heading>
           <p className={styles.pageLead}>
-            MellowLang 3.5.0 locks the permanent Clean <code>end</code> Canonical Syntax (<code>let</code>/<code>const</code>, <code>fn</code>, bare headers closed with <code>end</code>, <code>#</code> comments) on top of the zero-Python Native C VM and Cranelift JIT/AOT compiler.
+            MellowLang 3.6.0 builds on the permanent Clean <code>end</code> Canonical Syntax (<code>let</code>/<code>const</code>, <code>fn</code>, bare headers closed with <code>end</code>, <code>#</code> comments) with built-in <code>mellow fmt</code>, Rust-style caret syntax diagnostics, and ergonomic <code>list</code>/<code>str</code> methods.
           </p>
         </div>
 
@@ -25,6 +25,21 @@ export default function Roadmap(): React.JSX.Element {
                 border: '1px solid rgba(74,222,128,0.35)',
                 background: 'rgba(74,222,128,0.14)', color: '#86efac', fontWeight: 800
               }}>✅ Current</span>
+              <h3 style={{ margin: 0, fontWeight: 900 }}>v3.6.0 — DX Tooling &amp; Cross-Platform CI</h3>
+            </div>
+            <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
+              Added built-in <code>mellow fmt</code> auto-formatter, Rust-style caret syntax diagnostics, ergonomic <code>list</code>/<code>str</code> method syntax (<code>xs.push(x)</code>, <code>s.trim().upper()</code>), updated VS Code grammar, and green macOS/Linux/Windows CI.
+            </p>
+          </div>
+
+          <div className={styles.card}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
+              <span style={{
+                display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
+                padding: '0.25rem 0.75rem', borderRadius: '999px',
+                border: '1px solid rgba(250,204,21,0.35)',
+                background: 'rgba(250,204,21,0.14)', color: '#fde047', fontWeight: 800
+              }}>✅ Shipped</span>
               <h3 style={{ margin: 0, fontWeight: 900 }}>v3.5.0 — Clean <code>end</code> Canonical Standard</h3>
             </div>
             <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
@@ -55,7 +70,7 @@ export default function Roadmap(): React.JSX.Element {
                 border: '1px solid rgba(148,163,184,0.20)',
                 background: 'rgba(148,163,184,0.10)', color: '#cbd5e1', fontWeight: 800
               }}>🔭 Next</span>
-              <h3 style={{ margin: 0, fontWeight: 900 }}>v3.6+ — Formatter, Caret Errors, Closures &amp; Unboxed Structs</h3>
+              <h3 style={{ margin: 0, fontWeight: 900 }}>v3.7+ — Closures, Unboxed Structs &amp; Full LSP Diagnostics</h3>
             </div>
             <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
               Token-stream recursive-descent AST frontend, closures capturing outer locals, unboxed mixed-type structs in Cranelift, call-argument type checking, and deterministic resource drops.

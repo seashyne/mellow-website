@@ -5,7 +5,7 @@ title: What Can Mellow Do?
 
 # What Can Mellow Do
 
-MellowLang 3.5.0 delivers permanent Clean `end` Canonical Syntax (`let`/`const`/`fn`, no `:`, `then`, or `do`, `#` comments, enforced by `mellow check --strict`), native C VM + Cranelift JIT/AOT compilation, and built-in `mellow update`.
+MellowLang 3.6.0 delivers Clean `end` Canonical Syntax (`let`/`const`/`fn`, no `:`, `then`, or `do`, `#` comments), built-in `mellow fmt`, Rust-style caret syntax diagnostics, ergonomic `list`/`str` methods (`xs.push(x)`, `s.trim().upper()`), native C VM + Cranelift JIT/AOT compilation, and built-in `mellow update`.
 
 ## Core Scripts
 

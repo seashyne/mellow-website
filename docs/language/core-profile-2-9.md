@@ -7,7 +7,7 @@ title: Frozen Mellow 2.9 Core Profile
 
 The Frozen Mellow 2.9 Core Profile is the current portable language contract for Mellow.
 
-**Status: Frozen historical baseline.** MellowLang 3.5.0 is the current release (building on the v3.0–v3.5 stability track); Frozen 2.9 remains retained for backwards conformance.
+**Status: Frozen historical baseline.** MellowLang 3.6.0 is the current release (building on the v3.0–v3.6 stability track); Frozen 2.9 remains retained for backwards conformance.
 
 Patch releases in the 2.9 line may fix bugs, but they must not change the meaning of valid programs. New syntax belongs in Mellow 2.10 or later.
 
