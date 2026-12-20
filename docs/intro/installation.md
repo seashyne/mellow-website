@@ -5,34 +5,46 @@ title: Installation
 
 # Installation
 
-Clone the language source, then install from the checkout:
+MellowLang **3.3.0** ships as a standalone native executable — **no Python required**.
 
-```powershell
-git clone -b dev/2.9.6 https://github.com/seashyne/mellow-programming-language.git
+## Linux (with Cranelift Native JIT & AOT)
+
+```bash
+git clone https://github.com/seashyne/mellow-programming-language.git
 cd mellow-programming-language
-python -m pip install -e .[dev]
-mellow --version
-mellow run examples\hello.mellow
-mellow check examples\hello.mellow
+bash scripts/build-cranelift-linux.sh
+export PATH="$HOME/.local/bin:$PATH"
 mellow doctor
+mellow run --jit-strict examples/quickstart_v33.mellow
 ```
 
-Without installing:
+## Linux / macOS (Core C Runtime, single C compiler)
 
-```powershell
-$env:PYTHONPATH = "src"
-python -m mellowlang --version
-python -m mellowlang run examples\hello.mellow
+```bash
+git clone https://github.com/seashyne/mellow-programming-language.git
+cd mellow-programming-language
+scripts/build-native.sh --release --out bin/mellow
+./install.sh --add-path
+mellow doctor
+mellow run examples/quickstart_v33.mellow
 ```
 
-Native C is the default execution engine in MellowLang 2.9.6. Use `--engine=py` to force the Python VM.
-
-Optional features can be installed only when needed:
+## Windows (PowerShell)
 
 ```powershell
-python -m pip install -e .[lsp]
-python -m pip install -e .[net]
-python -m pip install -e .[security]
-python -m pip install -e .[video]
-python -m pip install -e .[all]
+git clone https://github.com/seashyne/mellow-programming-language.git
+cd mellow-programming-language
+.\scripts\install-native.ps1
+mellow doctor
+mellow run examples\quickstart_v33.mellow
+```
+
+## Self-Update
+
+Once installed, keep `mellow` updated directly from GitHub Releases (with SHA-256 verification and `--rollback`):
+
+```bash
+mellow update --check
+mellow update
+mellow update --rollback
 ```

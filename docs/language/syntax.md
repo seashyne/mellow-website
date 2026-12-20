@@ -3,62 +3,56 @@ sidebar_position: 1
 title: Syntax
 ---
 
-# Syntax
+# Syntax (MellowLang 3.3.0)
 
-The Frozen Mellow 2.9 Core Profile uses indentation-based blocks and a compact stable core.
-
-```mellow
-let score = 0
-
-def add(a, b):
-    return a + b
-
-for i in range(0, 6):
-    score = add(score, i)
-
-print(score)
-```
-
-## Files and Comments
-
-Mellow source files use `.mellow`.
+MellowLang **3.3.0** unifies clean **Lua + Python** syntax with optional static type checking and native Cranelift compilation.
 
 ```mellow
-# preferred comment
-let hp = 100
+struct Vec2
+    x: float
+    y: float
 
-// compatibility comment
-print("https://example.com")
+    fn add(self, other: Vec2) -> Vec2
+        return Vec2(self.x + other.x, self.y + other.y)
+    end
+
+    fn len_sq(self) -> float
+        return self.x * self.x + self.y * self.y
+    end
+end
+
+const SCALE: float = 2.0
+let p: Vec2 = Vec2(3.0, 4.0)
+let q: Vec2 = Vec2(1.0, 2.0)
+print(p.add(q).len_sq() * SCALE)
 ```
 
-## Blocks
+## Canonical Forms vs Compatibility Aliases
 
-Use four spaces for indentation:
+| Feature | Canonical v3.3.0 | Aliases / Also Supported |
+| --- | --- | --- |
+| Mutable variable | `let x = 10` | `local`, `var`, `keep` |
+| Constant | `const PI: float = 3.14` | Compile-time immutability |
+| Function | `fn f(a: int) -> int` | `def`, `function`, `skill`, `export fn` |
+| Blocks | `then` / `do` / `end` **or** `:` + 4-space indent | Single-line `if c then a = 1 end` |
+| Comments | `--` or `#` | `//` |
+| Null / Not-equal | `none`, `!=` | `nil`, `null`, `~=` |
+| Ranges / Loops | `0..n`, `0..=n` | `range(...)`, `for i = 1, 10, 2 do ... end`, `repeat ... until` |
+| Operators | `&`, `\|`, `^`, `~`, `<<`, `>>`, `in`, `not in` | Ternary `a if cond else b`, `arr[i] += v` |
 
-```mellow
-if score >= 10:
-    print("win")
-else:
-    print("keep going")
+## Values & Data Structures
+
+- `none` (`nil` / `null`), `true`, `false`
+- 64-bit signed integers (`int` / `i64`), 64-bit floats (`float` / `f64`), UTF-8 strings (`str`)
+- Lists, list comprehensions, maps, string slicing, parallel assign/swap
+- `struct` with methods (`self`) and chained access (`a.add(b).len_sq()`, `r.origin.x`)
+- `enum` and `match` / `case` (`|` patterns, `_` wildcard)
+- First-class functions, inline lambdas (`lambda x: ...`, `fn(a, b): ...`), and `try` / `catch` / `finally` + `raise`
+
+## Self-Update
+
+```bash
+mellow update --check
+mellow update
+mellow update --rollback
 ```
-
-Legacy `end` and `do ... end` forms may still be accepted for compatibility, but new code should prefer indentation.
-
-## Values
-
-The Frozen Mellow 2.9 Core Profile includes:
-
-- `none`
-- booleans: `true`, `false`
-- signed integers
-- floating-point numbers
-- strings
-- lists
-- maps
-- direct function calls
-
-## Built-ins and Helpers
-
-Core scripts can use built-ins such as `range`, `print`, `len`, `str`, `type`, `abs`, `floor`, `ceil`, `sqrt`, `min`, and `max`.
-
-Host helpers extend the stable runtime with string, math, list, map, JSON, money, data, and ledger operations.

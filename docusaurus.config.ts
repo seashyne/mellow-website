@@ -4,7 +4,7 @@ import type { Config } from '@docusaurus/types';
 
 const config: Config = {
   title: 'Mellow',
-  tagline: 'AI-Native Programming Language',
+  tagline: 'Fast Native Lua+Python-Inspired Language',
   favicon: 'img/Logo.png',
 
   url: 'https://mellow-lang.dev',

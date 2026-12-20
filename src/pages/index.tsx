@@ -39,122 +39,122 @@ type ProofItem = {
 
 const FEATURE_LIST: FeatureItem[] = [
   {
-    title: 'Small language core',
+    title: 'Lua + Python ergonomics',
     description:
-      'Use familiar control flow, functions, lists, maps, and direct calls without turning scripts into a framework.',
-    label: 'Core',
+      'Use canonical let/const and fn with optional static types, Python indentation (:), or explicit Lua then/do/end blocks.',
+    label: 'Syntax',
   },
   {
-    title: 'Native runtime path',
+    title: 'Zero-Python native speed',
     description:
-      'Run stable scripts on the C VM first, with Python fallback reserved for capabilities that still need it.',
-    label: 'Runtime',
+      'Run on the standalone C VM or compile to native machine code with Cranelift JIT & AOT (~16.7 KB Linux binaries, 1.06×–1.27× Rust -O).',
+    label: 'Cranelift',
   },
   {
-    title: 'Explicit host access',
+    title: 'Compile-time safety',
     description:
-      'Apply finance and data sandbox profiles so file, data, network, and AI tool access can be reviewed.',
-    label: 'Policy',
+      'Catch const reassignment and annotated type mismatches at compile time, with sandbox profiles for finance and data jobs.',
+    label: 'Safety',
   },
   {
-    title: 'Operational checks',
+    title: 'Self-updating CLI',
     description:
-      'Use doctor, check, benchmark, security audit, and release-gate commands before publishing changes.',
+      'Ship and update cleanly with mellow update (--check, --rollback, SHA-256 verification), doctor, check, pkg, and build.',
     label: 'Ship',
   },
 ];
 
 const USE_CASE_LIST: UseCaseItem[] = [
   {
-    title: 'Core scripts',
-    examples: ['CLI tasks', 'Rule scripts', 'Build checks', 'Small automations'],
+    title: 'Core & CLI tools',
+    examples: ['16.7 KB native binaries', 'Zero Python dependency', 'Self-updating CLI', 'Fast startup'],
     icon: '01',
   },
   {
-    title: 'Finance and data',
-    examples: ['Precise money rules', 'JSONL/CSV batches', 'SQLite queries', 'Ledger checks'],
+    title: 'Finance & data',
+    examples: ['Precise money rules', 'JSONL/CSV batches', 'SQLite queries', 'Immutable ledgers'],
     icon: '02',
   },
   {
-    title: 'AI tooling',
-    examples: ['Explicit tool access', 'Default-deny policy', 'core-llm package', 'Native batching'],
+    title: 'Games & scripting',
+    examples: ['Structs & methods', 'Enums & match', 'Ranges 0..n / 0..=n', 'Bitwise & chaining'],
     icon: '03',
   },
   {
-    title: 'Runtime work',
-    examples: ['C lexer/compiler', 'bytecode runtime', 'standalone executable', 'Python fallback'],
+    title: 'Native toolchain',
+    examples: ['Cranelift JIT (--jit)', 'Zero-cc AOT (build)', 'C ABI export', 'Dynamic FFI'],
     icon: '04',
   },
 ];
 
-const LATEST_VERSION = 'v2.9.6';
-const CURRENT_PROFILE = 'Frozen Mellow 2.9 Core Profile';
+const LATEST_VERSION = 'v3.3.0';
+const CURRENT_PROFILE = 'Mellow 3.3.0 · Full Native C + Cranelift';
 const SOURCE_REPO = 'https://github.com/seashyne/mellow-programming-language';
-const LATEST_BRANCH = 'https://github.com/seashyne/mellow-programming-language/tree/dev/2.9.6';
+const LATEST_BRANCH = 'https://github.com/seashyne/mellow-programming-language/releases/tag/v3.3.0';
 const PACKAGE_REGISTRY = 'https://mellow-public-registry.jirayut-wh.workers.dev/packages';
 const PROOF_ITEMS: ProofItem[] = [
-  { value: 'C VM', label: 'Default engine' },
-  { value: 'Frozen 2.9', label: 'Current language profile' },
-  { value: 'deny', label: 'Default AI tool policy' },
-  { value: 'registry', label: 'Public packages' },
+  { value: '1.06×', label: 'mod_chain vs Rust -O' },
+  { value: '16.7 KB', label: 'Native AOT binary' },
+  { value: '0 Py', label: 'Zero Python required' },
+  { value: '264 pass', label: 'Native parity tests' },
 ];
 const RELEASE_ITEMS: ReleaseItem[] = [
   {
-    label: 'Security',
-    title: 'Default-deny AI tools',
-    text: 'Agent tools must be explicitly allowed, which makes automation safer to review.',
+    label: 'Syntax',
+    title: 'Lua + Python, let/const standard',
+    text: 'Write clean let/const and fn code using Python indentation or Lua then/do/end blocks — local/var/def stay as aliases.',
   },
   {
-    label: 'Runtime',
-    title: 'Native execution first',
-    text: 'The C VM is the default engine for stable scripts, with Python fallback where needed.',
+    label: 'Speed',
+    title: 'Cranelift JIT & AOT optimizations',
+    text: 'Magic-multiplier constant modulo (1.06× Rust -O) and accumulator tail-call elimination with leaf inlining (1.27× Rust -O).',
   },
   {
-    label: 'Quality',
-    title: 'Release gates',
-    text: 'Benchmarks, sandbox checks, and package integrity checks are part of the release flow.',
+    label: 'Safety',
+    title: 'Real const & type annotations',
+    text: 'Compile-time const immutability, static type mismatch checks, bitwise ops, ternary, in/not in, and chained methods.',
   },
   {
-    label: 'Packages',
-    title: 'Public registry',
-    text: 'Browse shared packages through the public Mellow registry when you need reusable building blocks.',
+    label: 'Updater',
+    title: 'Built-in mellow update',
+    text: 'Self-update straight from GitHub Releases with SHA-256 verification, atomic swap, and instant --rollback.',
   },
 ];
 
 const QUICK_STEPS = [
   {
     title: 'Clone the source',
-    text: 'Use the latest language branch as the source of truth for releases and examples.',
-    code: 'git clone -b dev/2.9.6 https://github.com/seashyne/mellow-programming-language.git',
+    text: 'Grab MellowLang 3.3.0 directly from the main repository.',
+    code: 'git clone https://github.com/seashyne/mellow-programming-language.git',
   },
   {
-    title: 'Install locally',
-    text: 'Install the CLI from the checkout, then confirm the current version.',
-    code: 'python -m pip install -e .[dev]',
+    title: 'Build native + Cranelift',
+    text: 'Compile the standalone C CLI with Cranelift JIT & AOT on Linux (zero Python).',
+    code: 'bash scripts/build-cranelift-linux.sh',
   },
   {
-    title: 'Run and check',
-    text: 'Execute scripts and use project checks before relying on a local build.',
-    code: 'mellow run examples/hello.mellow',
+    title: 'Run JIT or build native',
+    text: 'Execute directly with Cranelift JIT or compile to a ~16.7 KB binary.',
+    code: 'mellow build --aot-strict examples/quickstart_v33.mellow -o app',
   },
 ];
 
 const PATH_ITEMS: PathItem[] = [
   {
     title: 'I am new to Mellow',
-    description: 'Get the language shape, the stable core, and the mental model in a few minutes.',
+    description: 'Learn the canonical v3.3.0 Lua+Python syntax, native C runtime, and Cranelift speed story.',
     to: '/docs/intro/what-is-mellow',
     action: 'Read the overview',
   },
   {
-    title: 'I want to run code',
-    description: 'Install the CLI, run a .mellow file, and check your local environment.',
+    title: 'I want to install & run',
+    description: 'Build on Linux/macOS/Windows, run Cranelift JIT/AOT, and use mellow update.',
     to: '/docs/intro/installation',
     action: 'Install the CLI',
   },
   {
     title: 'I need the syntax',
-    description: 'Scan variables, functions, loops, maps, lists, and the Frozen Mellow 2.9 Core Profile.',
+    description: 'Explore let/const, fn, end or : blocks, structs, match, ranges 0..=n, bitwise, and chaining.',
     to: '/docs/language/syntax',
     action: 'Open syntax docs',
   },
@@ -217,27 +217,26 @@ export default function Home(): React.JSX.Element {
 
   return (
     <Layout
-      title={`${siteConfig.title} - Sandbox Scripting Language`}
-      description="The Frozen Mellow 2.9 Core Profile is the current stable language contract, implemented by MellowLang 2.9.6."
+      title={`${siteConfig.title} - Fast Native Lua+Python-Inspired Language`}
+      description="MellowLang 3.3.0: zero-Python native C runtime + Cranelift JIT/AOT machine-code compiler with Lua+Python syntax (let/const standard)."
     >
       <header className={clsx('hero hero--dark', styles.heroBanner)}>
         <div className={styles.heroInner}>
           <div className={styles.heroLeft}>
             <div className={styles.heroBadge}>
-              <span className={styles.badgePulse}>●</span> Current standard: {CURRENT_PROFILE}
+              <span className={styles.badgePulse}>●</span> {CURRENT_PROFILE}
             </div>
 
             <Heading as="h1" className={clsx('hero__title', styles.heroTitle)}>
-              Controlled scripting for real automation.
+              Write like Lua + Python. Run near Rust + C.
             </Heading>
 
             <p className={clsx('hero__subtitle', styles.heroSubtitle)}>
-              MellowLang is built for scripts that need readable code, predictable runtime behavior, and reviewable access to the host system.
+              MellowLang 3.3.0 pairs clean <code>let</code>/<code>const</code> and <code>fn</code> syntax (both <code>end</code> blocks and Python indentation) with a standalone Cranelift JIT/AOT native compiler.
             </p>
 
             <p className={styles.heroDescription}>
-              The Frozen 2.9 Core Profile defines the portable language contract. MellowLang 2.9.6
-              provides the current runtime, sandbox profiles, release gates, and explicit AI tool policy.
+              Zero Python required. Compile directly to ~16.7 KB Linux executables running 1.06×–1.27× of <code>rustc -O</code> on compute benchmarks, with compile-time <code>const</code> &amp; type checks and built-in <code>mellow update</code>.
             </p>
 
             <div className={styles.heroButtons}>
@@ -255,7 +254,7 @@ export default function Home(): React.JSX.Element {
                 target="_blank"
                 rel="noreferrer"
               >
-                Latest branch
+                Release {LATEST_VERSION}
               </Link>
 
               <Link
@@ -288,27 +287,27 @@ export default function Home(): React.JSX.Element {
                 </div>
               </div>
               <pre className={styles.heroTerminal}>
-                <code>{`git clone -b dev/2.9.6 <language-source>
+                <code>{`git clone https://github.com/seashyne/mellow-programming-language.git
 cd mellow-programming-language
-python -m pip install -e .[dev]
-mellow run examples/hello.mellow`}</code>
+bash scripts/build-cranelift-linux.sh
+mellow run --jit-strict examples/quickstart_v33.mellow`}</code>
               </pre>
               <div className={styles.panelGrid}>
                 <div>
-                  <span>Default engine</span>
-                  <strong>C VM</strong>
+                  <span>Backend</span>
+                  <strong>C + Cranelift</strong>
                 </div>
                 <div>
-                  <span>Current</span>
+                  <span>Release</span>
                   <strong>{LATEST_VERSION}</strong>
                 </div>
                 <div>
-                  <span>Safety mode</span>
-                  <strong>Sandboxed</strong>
+                  <span>Binary size</span>
+                  <strong>16.7 KB</strong>
                 </div>
                 <div>
-                  <span>Release flow</span>
-                  <strong>Gated</strong>
+                  <span>Python needed</span>
+                  <strong>None</strong>
                 </div>
               </div>
             </div>
@@ -343,11 +342,10 @@ mellow run examples/hello.mellow`}</code>
         <section className={styles.releaseBand}>
           <div className="container">
             <div className={styles.releaseHeader}>
-              <span>Frozen 2.9</span>
-              <Heading as="h2">A frozen language contract teams can depend on</Heading>
+              <span>Mellow 3.3.0</span>
+              <Heading as="h2">Standardized Lua + Python syntax on native machine code</Heading>
               <p>
-                Patch releases may fix bugs, but valid Frozen 2.9 programs keep the same meaning.
-                New syntax belongs in a later language profile.
+                <code>let</code> / <code>const</code> and <code>fn</code> are now the primary standard, with full compatibility for Python indentation, Lua blocks, and existing scripts.
               </p>
             </div>
             <div className={styles.releaseGrid}>
@@ -394,18 +392,26 @@ mellow run examples/hello.mellow`}</code>
 
                 <div className={styles.codeExamples}>
                   <div className={styles.codeExample}>
-                    <h4 style={{ color: '#fbbf24' }}>Core syntax</h4>
+                    <h4 style={{ color: '#fbbf24' }}>Canonical v3.3.0 (Lua + Python)</h4>
                     <pre>
-                      <code>{`# comment
-let score = 0
+                      <code>{`-- let/const standard, optional types, end blocks or ':'
+struct Vec2
+    x: float
+    y: float
 
-def add(a, b):
-    return a + b
+    fn add(self, other: Vec2) -> Vec2
+        return Vec2(self.x + other.x, self.y + other.y)
+    end
 
-for i in range(0, 6):
-    score = add(score, i)
+    fn len_sq(self) -> float
+        return self.x * self.x + self.y * self.y
+    end
+end
 
-print(score)`}</code>
+const SCALE: float = 2.0
+let a: Vec2 = Vec2(3.0, 4.0)
+let b: Vec2 = Vec2(1.0, 2.0)
+print(a.add(b).len_sq() * SCALE)  -- 104`}</code>
                     </pre>
                   </div>
 
@@ -436,19 +442,13 @@ while len(batch) > 0:
 
               <div className="col col--6">
                 <div className={styles.visionCard}>
-                  <h3>Frozen Mellow 2.9 Core Profile</h3>
-                  <p>The frozen profile separates the portable language contract from optional or experimental systems.</p>
+                  <h3>Cranelift Native Benchmarks (vs rustc -O)</h3>
+                  <p>Measured on Linux x86_64 with identical outputs verified across VM, JIT, and AOT (5-run median):</p>
                   <ul className={styles.visionList}>
-                    <li>
-                      Native C VM is the default engine for <code>mellow run</code>
-                    </li>
-                    <li>
-                      Python VM handles fallback for debugger, events, and record/replay
-                    </li>
-                    <li>
-                      <code>--sandbox=finance</code> and <code>--sandbox=data</code> limit host access
-                    </li>
-                    <li>AI tools are denied by default unless explicitly allowed</li>
+                    <li><code>mod_chain</code> (100M): <strong>365.8 ms</strong> vs 345.1 ms Rust (<strong>1.06×</strong>)</li>
+                    <li><code>fib40</code>: <strong>298.5 ms</strong> vs 234.8 ms Rust (<strong>1.27×</strong>)</li>
+                    <li><code>mandelbrot</code>: <strong>31.0 ms</strong> vs 26.3 ms Rust (<strong>1.18×</strong>)</li>
+                    <li><code>sieve</code> (1M): <strong>11.0 ms</strong> vs 9.2 ms Rust (<strong>1.19×</strong>)</li>
                   </ul>
                 </div>
 
@@ -456,34 +456,33 @@ while len(batch) > 0:
                   <h3>CLI usage</h3>
                   <pre>
                     <code>{`mellow --version
-mellow run examples/hello.mellow
-mellow check examples/hello.mellow
-mellow run rules.mellow --sandbox=finance
-mellow run job.mellow --sandbox=data
-mellow bench
-mellow security audit
-mellow release-gate`}</code>
+mellow run examples/quickstart_v33.mellow
+mellow run --jit-strict examples/quickstart_v33.mellow
+mellow build --aot-strict examples/quickstart_v33.mellow -o app
+mellow update --check
+mellow update
+mellow doctor`}</code>
                   </pre>
                 </div>
 
                 <div className={styles.statsCard}>
                   <div className={styles.statItem}>
                     <span className={styles.statNumber} style={{ color: '#fbbf24' }}>
-                      Frozen 2.9
+                      v3.3.0
                     </span>
-                    <span className={styles.statLabel}>Current Profile</span>
+                    <span className={styles.statLabel}>Current Release</span>
                   </div>
                   <div className={styles.statItem}>
                     <span className={styles.statNumber} style={{ color: '#4ade80' }}>
-                      C VM
+                      1.06×
                     </span>
-                    <span className={styles.statLabel}>Default Engine</span>
+                    <span className={styles.statLabel}>vs Rust -O</span>
                   </div>
                   <div className={styles.statItem}>
                     <span className={styles.statNumber} style={{ color: '#38bdf8' }}>
-                      3
+                      16.7 KB
                     </span>
-                    <span className={styles.statLabel}>Release Gates</span>
+                    <span className={styles.statLabel}>AOT Binary</span>
                   </div>
                 </div>
               </div>

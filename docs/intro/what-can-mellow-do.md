@@ -5,7 +5,7 @@ title: What Can Mellow Do?
 
 # What Can Mellow Do
 
-MellowLang 2.9.6 implements the Frozen Mellow 2.9 Core Profile plus focused host helpers.
+MellowLang 3.3.0 delivers canonical Lua+Python syntax (`let`/`const` + `fn`), native C VM + Cranelift JIT/AOT compilation, built-in `mellow update`, and focused host helpers.
 
 ## Core Scripts
 

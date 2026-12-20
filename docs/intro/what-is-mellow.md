@@ -5,20 +5,16 @@ title: What is Mellow?
 
 # What is Mellow
 
-Mellow, also known as MellowLang, is a sandbox scripting language focused on games, tools, and AI behavior experiments.
+Mellow (MellowLang) is a **zero-Python, native-first programming language** that blends **Lua + Python ergonomics** (`let` / `const`, `fn`, optional type hints, Python indentation or Lua `then`/`do`/`end` blocks) with a **Cranelift JIT/AOT machine-code backend** targeting **~16.7 KB** standalone executables near Rust `-O` speed.
 
-The **Frozen Mellow 2.9 Core Profile** is the current stable language contract. MellowLang 2.9.6 is the current implementation release of that profile.
+**MellowLang 3.3.0** is the current standard release.
 
-The frozen language surface includes:
+Core highlights:
 
-- `let` assignment and reassignment
-- `def` functions and return values
-- `if`, `while`, and `for`
-- `range(...)`
-- list and map literals
-- strings, numbers, booleans, and `none` / `null`
-- string, math, list, map, JSON, money, data, and ledger helpers
-
-MellowLang 2.9.6 uses the native C VM as the default engine for `mellow run`. It falls back to the Python VM when a script requests features that do not yet have native parity, such as debugger, events, or record/replay.
-
-Larger systems such as agents, MMG, desktop bundles, package registries, and MELV video tooling exist in the repository, but they are treated as extended or experimental surfaces unless their own tests are green.
+- **`let`** (mutable) and **`const`** (compile-time immutable) as the primary variable standard (`local`, `var`, `keep` kept as exact compatibility aliases)
+- **`fn`** functions with optional static type checking (`def`, `function`, `skill` remain aliases)
+- Both Python 4-space indentation (`:`) and explicit Lua-style blocks (`then`, `do`, `elseif`, `else`, `end`, `repeat ... until`)
+- `struct`, `enum`, `match`/`case`, `try`/`catch`/`finally`, `raise`/`throw`, first-class functions & inline lambdas
+- Ranges `0..n`, `0..=n`, `range(...)`, and Lua numeric `for i = start, stop[, step] do ... end`
+- Bitwise operators (`&`, `|`, `^`, `~`, `<<`, `>>`), ternary (`a if cond else b`), `in`/`not in`, list comprehensions, string slicing, parallel assign/swap, and method/field chaining
+- Built-in self-updater (`mellow update`), native package manager, money/ledger/data built-ins, and zero Python dependency
