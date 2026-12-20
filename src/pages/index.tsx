@@ -39,9 +39,9 @@ type ProofItem = {
 
 const FEATURE_LIST: FeatureItem[] = [
   {
-    title: 'Lua + Python ergonomics',
+    title: 'Single-level canonical syntax',
     description:
-      'Use canonical let/const and fn with optional static types, Python indentation (:), or explicit Lua then/do/end blocks.',
+      'One cohesive style around let/const, fn, ":" + 4-space indentation, and "#" comments — enforced by mellow check --strict.',
     label: 'Syntax',
   },
   {
@@ -87,22 +87,22 @@ const USE_CASE_LIST: UseCaseItem[] = [
   },
 ];
 
-const LATEST_VERSION = 'v3.3.0';
-const CURRENT_PROFILE = 'Mellow 3.3.0 · Full Native C + Cranelift';
+const LATEST_VERSION = 'v3.4.0';
+const CURRENT_PROFILE = 'Mellow 3.4.0 · Canonical Syntax + Cranelift';
 const SOURCE_REPO = 'https://github.com/seashyne/mellow-programming-language';
-const LATEST_BRANCH = 'https://github.com/seashyne/mellow-programming-language/releases/tag/v3.3.0';
+const LATEST_BRANCH = 'https://github.com/seashyne/mellow-programming-language/releases/tag/v3.4.0';
 const PACKAGE_REGISTRY = 'https://mellow-public-registry.jirayut-wh.workers.dev/packages';
 const PROOF_ITEMS: ProofItem[] = [
   { value: '1.06×', label: 'mod_chain vs Rust -O' },
   { value: '16.7 KB', label: 'Native AOT binary' },
   { value: '0 Py', label: 'Zero Python required' },
-  { value: '264 pass', label: 'Native parity tests' },
+  { value: '286 pass', label: 'Native parity tests' },
 ];
 const RELEASE_ITEMS: ReleaseItem[] = [
   {
     label: 'Syntax',
-    title: 'Lua + Python, let/const standard',
-    text: 'Write clean let/const and fn code using Python indentation or Lua then/do/end blocks — local/var/def stay as aliases.',
+    title: 'One cohesive standard',
+    text: 'let/const, fn, ":" indentation, "#" comments, none, !=, 0..=n, and raise — enforced by mellow check --strict.',
   },
   {
     label: 'Speed',
@@ -124,7 +124,7 @@ const RELEASE_ITEMS: ReleaseItem[] = [
 const QUICK_STEPS = [
   {
     title: 'Clone the source',
-    text: 'Grab MellowLang 3.3.0 directly from the main repository.',
+    text: 'Grab MellowLang 3.4.0 directly from the main repository.',
     code: 'git clone https://github.com/seashyne/mellow-programming-language.git',
   },
   {
@@ -133,9 +133,9 @@ const QUICK_STEPS = [
     code: 'bash scripts/build-cranelift-linux.sh',
   },
   {
-    title: 'Run JIT or build native',
-    text: 'Execute directly with Cranelift JIT or compile to a ~16.7 KB binary.',
-    code: 'mellow build --aot-strict examples/quickstart_v33.mellow -o app',
+    title: 'Check & build native',
+    text: 'Enforce canonical syntax strictly and compile to a ~16.7 KB binary.',
+    code: 'mellow check --strict examples/quickstart.mellow && mellow build --aot-strict examples/quickstart.mellow -o app',
   },
 ];
 
@@ -217,8 +217,8 @@ export default function Home(): React.JSX.Element {
 
   return (
     <Layout
-      title={`${siteConfig.title} - Fast Native Lua+Python-Inspired Language`}
-      description="MellowLang 3.3.0: zero-Python native C runtime + Cranelift JIT/AOT machine-code compiler with Lua+Python syntax (let/const standard)."
+      title={`${siteConfig.title} - One Clean Native Language`}
+      description="MellowLang 3.4.0: single-level Canonical Syntax (let/const/fn, ':' indent, '#' comments) on a zero-Python Cranelift JIT/AOT compiler."
     >
       <header className={clsx('hero hero--dark', styles.heroBanner)}>
         <div className={styles.heroInner}>
@@ -228,11 +228,11 @@ export default function Home(): React.JSX.Element {
             </div>
 
             <Heading as="h1" className={clsx('hero__title', styles.heroTitle)}>
-              Write like Lua + Python. Run near Rust + C.
+              One clean syntax. Near Rust + C speed.
             </Heading>
 
             <p className={clsx('hero__subtitle', styles.heroSubtitle)}>
-              MellowLang 3.3.0 pairs clean <code>let</code>/<code>const</code> and <code>fn</code> syntax (both <code>end</code> blocks and Python indentation) with a standalone Cranelift JIT/AOT native compiler.
+              MellowLang 3.4.0 locks one consistent level across the entire language: <code>let</code>/<code>const</code>, <code>fn</code>, <code>:</code> indentation, and <code>#</code> comments — compiled natively via Cranelift.
             </p>
 
             <p className={styles.heroDescription}>
@@ -290,7 +290,7 @@ export default function Home(): React.JSX.Element {
                 <code>{`git clone https://github.com/seashyne/mellow-programming-language.git
 cd mellow-programming-language
 bash scripts/build-cranelift-linux.sh
-mellow run --jit-strict examples/quickstart_v33.mellow`}</code>
+mellow check --strict examples/quickstart.mellow`}</code>
               </pre>
               <div className={styles.panelGrid}>
                 <div>
@@ -342,10 +342,10 @@ mellow run --jit-strict examples/quickstart_v33.mellow`}</code>
         <section className={styles.releaseBand}>
           <div className="container">
             <div className={styles.releaseHeader}>
-              <span>Mellow 3.3.0</span>
-              <Heading as="h2">Standardized Lua + Python syntax on native machine code</Heading>
+              <span>Mellow 3.4.0</span>
+              <Heading as="h2">One canonical syntax level across the whole language</Heading>
               <p>
-                <code>let</code> / <code>const</code> and <code>fn</code> are now the primary standard, with full compatibility for Python indentation, Lua blocks, and existing scripts.
+                <code>mellow check --strict</code> enforces <code>let</code> / <code>const</code>, <code>fn</code>, <code>:</code> indentation, and <code>#</code> comments everywhere while legacy aliases stay runnable via <code>mellow run</code>.
               </p>
             </div>
             <div className={styles.releaseGrid}>
@@ -392,26 +392,23 @@ mellow run --jit-strict examples/quickstart_v33.mellow`}</code>
 
                 <div className={styles.codeExamples}>
                   <div className={styles.codeExample}>
-                    <h4 style={{ color: '#fbbf24' }}>Canonical v3.3.0 (Lua + Python)</h4>
+                    <h4 style={{ color: '#fbbf24' }}>Canonical v3.4.0 (passes --strict)</h4>
                     <pre>
-                      <code>{`-- let/const standard, optional types, end blocks or ':'
-struct Vec2
+                      <code>{`# Single-level canonical syntax
+struct Vec2:
     x: float
     y: float
 
-    fn add(self, other: Vec2) -> Vec2
+    fn add(self, other: Vec2) -> Vec2:
         return Vec2(self.x + other.x, self.y + other.y)
-    end
 
-    fn len_sq(self) -> float
+    fn len_sq(self) -> float:
         return self.x * self.x + self.y * self.y
-    end
-end
 
 const SCALE: float = 2.0
 let a: Vec2 = Vec2(3.0, 4.0)
 let b: Vec2 = Vec2(1.0, 2.0)
-print(a.add(b).len_sq() * SCALE)  -- 104`}</code>
+print(a.add(b).len_sq() * SCALE)  # 104`}</code>
                     </pre>
                   </div>
 
@@ -456,9 +453,9 @@ while len(batch) > 0:
                   <h3>CLI usage</h3>
                   <pre>
                     <code>{`mellow --version
-mellow run examples/quickstart_v33.mellow
-mellow run --jit-strict examples/quickstart_v33.mellow
-mellow build --aot-strict examples/quickstart_v33.mellow -o app
+mellow check --strict examples/quickstart.mellow
+mellow run --jit-strict examples/quickstart.mellow
+mellow build --aot-strict examples/quickstart.mellow -o app
 mellow update --check
 mellow update
 mellow doctor`}</code>
@@ -468,7 +465,7 @@ mellow doctor`}</code>
                 <div className={styles.statsCard}>
                   <div className={styles.statItem}>
                     <span className={styles.statNumber} style={{ color: '#fbbf24' }}>
-                      v3.3.0
+                      v3.4.0
                     </span>
                     <span className={styles.statLabel}>Current Release</span>
                   </div>

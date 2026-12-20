@@ -5,7 +5,7 @@ title: What Can Mellow Do?
 
 # What Can Mellow Do
 
-MellowLang 3.3.0 delivers canonical Lua+Python syntax (`let`/`const` + `fn`), native C VM + Cranelift JIT/AOT compilation, built-in `mellow update`, and focused host helpers.
+MellowLang 3.4.0 delivers one single-level Canonical Syntax (`let`/`const`/`fn`, `:` indentation, `#` comments, enforced by `mellow check --strict`), native C VM + Cranelift JIT/AOT compilation, and built-in `mellow update`.
 
 ## Core Scripts
 
