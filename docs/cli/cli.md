@@ -5,7 +5,7 @@ title: CLI
 
 # CLI
 
-Stable commands in MellowLang 3.4.0:
+Stable commands in MellowLang 3.5.0:
 
 ```bash
 mellow --version

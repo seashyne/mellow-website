@@ -4,7 +4,7 @@ import type { Config } from '@docusaurus/types';
 
 const config: Config = {
   title: 'Mellow',
-  tagline: 'One Clean Native Language — Canonical v3.4.0',
+  tagline: 'Clean `end` Native Language — v3.5.0',
   favicon: 'img/Logo.png',
 
   url: 'https://mellow-lang.dev',

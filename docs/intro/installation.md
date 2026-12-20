@@ -5,7 +5,7 @@ title: Installation
 
 # Installation
 
-MellowLang **3.4.0** ships as a standalone native executable — **no Python required**.
+MellowLang **3.5.0** ships as a standalone native executable — **no Python required**.
 
 ## Linux (with Cranelift Native JIT & AOT)
 

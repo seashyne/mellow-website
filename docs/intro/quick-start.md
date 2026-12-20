@@ -5,18 +5,21 @@ title: Quick Start
 
 # Quick Start
 
-Create `hello.mellow` using canonical MellowLang 3.4.0 syntax:
+Create `hello.mellow` using MellowLang **3.5.0** Clean `end` syntax (copy-paste safe, optional types):
 
 ```mellow
-# Canonical Mellow 3.4.0 — passes `mellow check --strict`
-const SCALE: float = 2.0
+# Clean `end` edition — passes `mellow check --strict`
+const SCALE = 2.0
 
-fn sum_even_squares(limit: int) -> int:
-    let total: int = 0
-    for i in 0..=limit:
-        if (i & 1) == 0:
+fn sum_even_squares(limit)
+    let total = 0
+    for i in 0..=limit
+        if (i & 1) == 0
             total += i * i
+        end
+    end
     return total
+end
 
 print(sum_even_squares(10), SCALE)
 ```
