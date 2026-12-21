@@ -6,7 +6,7 @@ import Heading from '@theme/Heading';
 import styles from './release-pipeline.module.css';
 
 const SOURCE_REPO = 'https://github.com/seashyne/mellow-programming-language';
-const LATEST_BRANCH = 'https://github.com/seashyne/mellow-programming-language/releases/tag/v3.6.0';
+const LATEST_BRANCH = 'https://github.com/seashyne/mellow-programming-language/releases/tag/v3.7.0';
 const REGISTRY_URL = 'https://mellow-public-registry.jirayut-wh.workers.dev/packages';
 
 const STAGES = [
@@ -57,8 +57,8 @@ const TIMELINE = [
 
 const ARTIFACTS = [
   {
-    title: 'MellowLang 3.6.0',
-    text: 'Clean end Canonical Syntax, built-in mellow fmt, caret syntax diagnostics, list/str methods, Cranelift JIT/AOT optimizations, and green cross-platform CI.',
+    title: 'MellowLang 3.7.0',
+    text: 'Top-level const folding, global let access inside fn, lexical closure capture, chained calls f(a)(b), multi-line bracket-aware mellow fmt, and int()/float() aliases.',
   },
   {
     title: 'Public package registry',
@@ -118,7 +118,7 @@ export default function ReleasePipeline(): React.JSX.Element {
 
             <aside className={styles.summaryPanel} aria-label="Release status summary">
               <div className={styles.panelHead}>
-                <strong>MellowLang 3.6.0</strong>
+                <strong>MellowLang 3.7.0</strong>
                 <span className={styles.status}>Current</span>
               </div>
               <ul className={styles.checkList}>

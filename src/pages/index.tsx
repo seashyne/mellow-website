@@ -87,10 +87,10 @@ const USE_CASE_LIST: UseCaseItem[] = [
   },
 ];
 
-const LATEST_VERSION = 'v3.6.0';
-const CURRENT_PROFILE = 'Mellow 3.6.0 · Clean end + DX Tooling';
+const LATEST_VERSION = 'v3.7.0';
+const CURRENT_PROFILE = 'Mellow 3.7.0 · Clean end + Closures';
 const SOURCE_REPO = 'https://github.com/seashyne/mellow-programming-language';
-const LATEST_BRANCH = 'https://github.com/seashyne/mellow-programming-language/releases/tag/v3.6.0';
+const LATEST_BRANCH = 'https://github.com/seashyne/mellow-programming-language/releases/tag/v3.7.0';
 const PACKAGE_REGISTRY = 'https://mellow-public-registry.jirayut-wh.workers.dev/packages';
 const PROOF_ITEMS: ProofItem[] = [
   { value: '1.06×', label: 'mod_chain vs Rust -O' },
@@ -124,7 +124,7 @@ const RELEASE_ITEMS: ReleaseItem[] = [
 const QUICK_STEPS = [
   {
     title: 'Clone the source',
-    text: 'Grab MellowLang 3.6.0 directly from the main repository.',
+    text: 'Grab MellowLang 3.7.0 directly from the main repository.',
     code: 'git clone https://github.com/seashyne/mellow-programming-language.git',
   },
   {
@@ -218,7 +218,7 @@ export default function Home(): React.JSX.Element {
   return (
     <Layout
       title={`${siteConfig.title} - Clean end Native Language`}
-      description="MellowLang 3.6.0: Clean end Canonical Syntax with mellow fmt, caret syntax diagnostics, list/str methods, and Cranelift JIT/AOT."
+      description="MellowLang 3.7.0: Clean end Canonical Syntax with lexical closures, top-level const/global access, mellow fmt, caret errors, and Cranelift JIT/AOT."
     >
       <header className={clsx('hero hero--dark', styles.heroBanner)}>
         <div className={styles.heroInner}>
@@ -232,7 +232,7 @@ export default function Home(): React.JSX.Element {
             </Heading>
 
             <p className={clsx('hero__subtitle', styles.heroSubtitle)}>
-              MellowLang 3.6.0 pairs Clean <code>end</code> syntax with built-in <code>mellow fmt</code>, Rust-style caret errors, and ergonomic <code>xs.push(x)</code> / <code>s.trim().upper()</code> methods — compiled natively via Cranelift.
+              MellowLang 3.7.0 pairs Clean <code>end</code> syntax with lexical closures, top-level <code>const</code>/<code>let</code> globals inside <code>fn</code>, built-in <code>mellow fmt</code>, and caret diagnostics — compiled natively via Cranelift.
             </p>
 
             <p className={styles.heroDescription}>
@@ -342,7 +342,7 @@ mellow check --strict examples/quickstart.mellow`}</code>
         <section className={styles.releaseBand}>
           <div className="container">
             <div className={styles.releaseHeader}>
-              <span>Mellow 3.6.0</span>
+              <span>Mellow 3.7.0</span>
               <Heading as="h2">Permanent Clean <code>end</code> Canonical Syntax</Heading>
               <p>
                 <code>mellow check --strict</code> enforces <code>let</code> / <code>const</code>, <code>fn</code>, clean <code>end</code> blocks (no <code>:</code>, <code>then</code>, or <code>do</code>), and <code>#</code> comments everywhere while legacy syntax stays runnable via <code>mellow run</code>.
@@ -468,7 +468,7 @@ mellow doctor`}</code>
                 <div className={styles.statsCard}>
                   <div className={styles.statItem}>
                     <span className={styles.statNumber} style={{ color: '#fbbf24' }}>
-                      v3.6.0
+                      v3.7.0
                     </span>
                     <span className={styles.statLabel}>Current Release</span>
                   </div>
