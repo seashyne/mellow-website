@@ -87,16 +87,16 @@ const USE_CASE_LIST: UseCaseItem[] = [
   },
 ];
 
-const LATEST_VERSION = 'v3.8.0';
-const CURRENT_PROFILE = 'Mellow 3.8.0 · Dual Syntax + Cranelift';
+const LATEST_VERSION = 'v3.9.0';
+const CURRENT_PROFILE = 'Mellow 3.9.0 · Native Tooling + Dual Syntax';
 const SOURCE_REPO = 'https://github.com/seashyne/mellow-programming-language';
-const LATEST_BRANCH = 'https://github.com/seashyne/mellow-programming-language/releases/tag/v3.8.0';
+const LATEST_BRANCH = 'https://github.com/seashyne/mellow-programming-language/releases/tag/v3.9.0';
 const PACKAGE_REGISTRY = 'https://mellow-public-registry.jirayut-wh.workers.dev/packages';
 const PROOF_ITEMS: ProofItem[] = [
   { value: '1.06×', label: 'mod_chain vs Rust -O' },
   { value: '16.7 KB', label: 'Native AOT binary' },
   { value: '0 Py', label: 'Zero Python required' },
-  { value: '289 pass', label: 'Native parity tests' },
+  { value: '304 pass', label: 'Native parity tests' },
 ];
 const RELEASE_ITEMS: ReleaseItem[] = [
   {
@@ -115,16 +115,16 @@ const RELEASE_ITEMS: ReleaseItem[] = [
     text: 'Compile-time const immutability, static type mismatch checks, bitwise ops, ternary, in/not in, and chained methods.',
   },
   {
-    label: 'Updater',
-    title: 'Built-in mellow update',
-    text: 'Self-update straight from GitHub Releases with SHA-256 verification, atomic swap, and instant --rollback.',
+    label: 'Tooling',
+    title: 'Native lsp, test & check --json',
+    text: 'Built-in JSON-RPC 2.0 stdio language server (mellow lsp), zero-Python test runner (mellow test [--json]), and structured JSON diagnostics.',
   },
 ];
 
 const QUICK_STEPS = [
   {
     title: 'Clone the source',
-    text: 'Grab MellowLang 3.8.0 directly from the main repository.',
+    text: 'Grab MellowLang 3.9.0 directly from the main repository.',
     code: 'git clone https://github.com/seashyne/mellow-programming-language.git',
   },
   {
@@ -218,7 +218,7 @@ export default function Home(): React.JSX.Element {
   return (
     <Layout
       title={`${siteConfig.title} - Clean end Native Language`}
-      description="MellowLang 3.8.0: Dual Syntax — Human Clean end (function + fn shorthand) and lossless AI Compact Mode (@mai1 / .mai) on Cranelift JIT/AOT."
+      description="MellowLang 3.9.0: Native mellow lsp, zero-Python mellow test, check --json, Dual Syntax (function + @mai1 / .mai) on Cranelift JIT/AOT."
     >
       <header className={clsx('hero hero--dark', styles.heroBanner)}>
         <div className={styles.heroInner}>
@@ -232,7 +232,7 @@ export default function Home(): React.JSX.Element {
             </Heading>
 
             <p className={clsx('hero__subtitle', styles.heroSubtitle)}>
-              MellowLang 3.8.0 ships Dual Syntax: readable <code>function</code> Clean <code>end</code> (with <code>fn</code> shorthand) for humans, and lossless <code>@mai1</code> Compact Mode for AI agents — compiled natively via Cranelift.
+              MellowLang 3.9.0 ships built-in native tooling (<code>mellow lsp</code>, <code>mellow test</code>, and <code>check --json</code>) alongside Dual Syntax: readable <code>function</code> Clean <code>end</code> for humans and lossless <code>@mai1</code> Compact Mode for AI agents.
             </p>
 
             <p className={styles.heroDescription}>
@@ -342,7 +342,7 @@ mellow check --strict examples/quickstart.mellow`}</code>
         <section className={styles.releaseBand}>
           <div className="container">
             <div className={styles.releaseHeader}>
-              <span>Mellow 3.8.0</span>
+              <span>Mellow 3.9.0</span>
               <Heading as="h2">Permanent Clean <code>end</code> Canonical Syntax</Heading>
               <p>
                 <code>mellow check --strict</code> enforces <code>let</code> / <code>const</code>, <code>fn</code>, clean <code>end</code> blocks (no <code>:</code>, <code>then</code>, or <code>do</code>), and <code>#</code> comments everywhere while legacy syntax stays runnable via <code>mellow run</code>.
@@ -456,11 +456,12 @@ while len(batch) > 0:
                   <h3>CLI usage</h3>
                   <pre>
                     <code>{`mellow --version
-mellow check --strict examples/quickstart.mellow
+mellow check --strict --json examples/quickstart.mellow
+mellow test --json tests/
+mellow lsp
 mellow run --jit-strict examples/quickstart.mellow
 mellow build --aot-strict examples/quickstart.mellow -o app
 mellow update --check
-mellow update
 mellow doctor`}</code>
                   </pre>
                 </div>
@@ -468,7 +469,7 @@ mellow doctor`}</code>
                 <div className={styles.statsCard}>
                   <div className={styles.statItem}>
                     <span className={styles.statNumber} style={{ color: '#fbbf24' }}>
-                      v3.8.0
+                      v3.9.0
                     </span>
                     <span className={styles.statLabel}>Current Release</span>
                   </div>

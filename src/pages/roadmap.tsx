@@ -12,7 +12,7 @@ export default function Roadmap(): React.JSX.Element {
             🗺️ Roadmap
           </Heading>
           <p className={styles.pageLead}>
-            MellowLang 3.8.0 promotes <code>function</code> as the full canonical declaration (keeping <code>fn</code> as shorthand) and adds lossless AI Compact Mode (<code>@mai1</code> / <code>.mai</code>) sharing the exact same compiler, VM, and Cranelift backend.
+            MellowLang 3.9.0 ships native developer tooling (<code>mellow lsp</code>, <code>mellow test</code>, and <code>mellow check --json</code>) alongside Dual Syntax (<code>function</code> + <code>@mai1</code>) on the shared C compiler, VM, and Cranelift backend.
           </p>
         </div>
 
@@ -25,6 +25,21 @@ export default function Roadmap(): React.JSX.Element {
                 border: '1px solid rgba(74,222,128,0.35)',
                 background: 'rgba(74,222,128,0.14)', color: '#86efac', fontWeight: 800
               }}>✅ Current</span>
+              <h3 style={{ margin: 0, fontWeight: 900 }}>v3.9.0 — Native Tooling Suite (<code>lsp</code>, <code>test</code>, <code>check --json</code>)</h3>
+            </div>
+            <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
+              Added built-in JSON-RPC 2.0 stdio language server (<code>mellow lsp</code>) for diagnostics, formatting, and completions; zero-Python test runner (<code>mellow test [--json]</code>) for <code>.mellow</code> and <code>.mai</code>; and structured <code>mellow check --json</code>.
+            </p>
+          </div>
+
+          <div className={styles.card}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
+              <span style={{
+                display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
+                padding: '0.25rem 0.75rem', borderRadius: '999px',
+                border: '1px solid rgba(250,204,21,0.35)',
+                background: 'rgba(250,204,21,0.14)', color: '#fde047', fontWeight: 800
+              }}>✅ Shipped</span>
               <h3 style={{ margin: 0, fontWeight: 900 }}>v3.8.0 — Dual Syntax (<code>function</code> + <code>@mai1</code>)</h3>
             </div>
             <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
@@ -100,7 +115,7 @@ export default function Roadmap(): React.JSX.Element {
                 border: '1px solid rgba(148,163,184,0.20)',
                 background: 'rgba(148,163,184,0.10)', color: '#cbd5e1', fontWeight: 800
               }}>🔭 Next</span>
-              <h3 style={{ margin: 0, fontWeight: 900 }}>v3.9+ — Unboxed Structs, Typed Arrays &amp; Full LSP Diagnostics</h3>
+              <h3 style={{ margin: 0, fontWeight: 900 }}>v3.10+ — Unboxed Structs, Typed Arrays &amp; Go-to-Definition LSP</h3>
             </div>
             <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
               Token-stream recursive-descent AST frontend, closures capturing outer locals, unboxed mixed-type structs in Cranelift, call-argument type checking, and deterministic resource drops.

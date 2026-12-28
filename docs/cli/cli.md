@@ -5,13 +5,15 @@ title: CLI
 
 # CLI
 
-Stable commands in MellowLang 3.8.0:
+Stable commands in MellowLang 3.9.0:
 
 ```bash
 mellow --version
 mellow run <file.mellow|file.mai>
-mellow check [--strict] <file>
+mellow check [--strict] [--json] <file>
 mellow fmt [--write|-w|--check] [--to-ai|--to-human] <file>
+mellow test [--json] [path...]
+mellow lsp
 mellow build [--aot-strict] <file> -o <out>
 mellow update [--check|--rollback]
 mellow doctor

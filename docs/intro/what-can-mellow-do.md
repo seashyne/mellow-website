@@ -5,7 +5,7 @@ title: What Can Mellow Do?
 
 # What Can Mellow Do
 
-MellowLang 3.8.0 delivers Dual Syntax — Human Clean `end` (`let`/`const`/`function`, shorthand `fn`) and lossless AI Compact Mode (`@mai1` / `.mai`) — plus lexical closures, global `const`/`let` access, `mellow fmt`, caret syntax diagnostics, Cranelift JIT/AOT compilation, and built-in `mellow update`.
+MellowLang 3.9.0 delivers native developer tooling (`mellow lsp`, `mellow test [--json]`, `mellow check --json`), Dual Syntax — Human Clean `end` (`let`/`const`/`function`, shorthand `fn`) and lossless AI Compact Mode (`@mai1` / `.mai`) — plus lexical closures, global `const`/`let` access, `mellow fmt`, caret syntax diagnostics, Cranelift JIT/AOT compilation, and built-in `mellow update`.
 
 ## Core Scripts
 
