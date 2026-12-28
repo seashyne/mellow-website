@@ -5,7 +5,7 @@ title: What Can Mellow Do?
 
 # What Can Mellow Do
 
-MellowLang 3.7.0 delivers Clean `end` Canonical Syntax (`let`/`const`/`fn`, no `:`, `then`, or `do`, `#` comments), top-level `const`/global `let` access inside `fn`, lexical closures, chained calls `f(a)(b)`, multi-line bracket-aware `mellow fmt`, caret syntax diagnostics, ergonomic `list`/`str` methods, Cranelift JIT/AOT compilation, and built-in `mellow update`.
+MellowLang 3.8.0 delivers Dual Syntax — Human Clean `end` (`let`/`const`/`function`, shorthand `fn`) and lossless AI Compact Mode (`@mai1` / `.mai`) — plus lexical closures, global `const`/`let` access, `mellow fmt`, caret syntax diagnostics, Cranelift JIT/AOT compilation, and built-in `mellow update`.
 
 ## Core Scripts
 

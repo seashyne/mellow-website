@@ -12,7 +12,7 @@ export default function Roadmap(): React.JSX.Element {
             🗺️ Roadmap
           </Heading>
           <p className={styles.pageLead}>
-            MellowLang 3.7.0 adds top-level <code>const</code> folding, global <code>let</code> access inside <code>fn</code>, lexical closures, chained calls <code>f(a)(b)</code>, and multi-line bracket-aware <code>mellow fmt</code> on top of Clean <code>end</code>.
+            MellowLang 3.8.0 promotes <code>function</code> as the full canonical declaration (keeping <code>fn</code> as shorthand) and adds lossless AI Compact Mode (<code>@mai1</code> / <code>.mai</code>) sharing the exact same compiler, VM, and Cranelift backend.
           </p>
         </div>
 
@@ -25,6 +25,21 @@ export default function Roadmap(): React.JSX.Element {
                 border: '1px solid rgba(74,222,128,0.35)',
                 background: 'rgba(74,222,128,0.14)', color: '#86efac', fontWeight: 800
               }}>✅ Current</span>
+              <h3 style={{ margin: 0, fontWeight: 900 }}>v3.8.0 — Dual Syntax (<code>function</code> + <code>@mai1</code>)</h3>
+            </div>
+            <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
+              Promoted <code>function</code> as the full canonical declaration (with <code>fn</code> shorthand), and added lossless AI Compact Mode (<code>.mai</code> / <code>@mai1</code>) via <code>mellow fmt --to-ai</code> and <code>--to-human</code>.
+            </p>
+          </div>
+
+          <div className={styles.card}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
+              <span style={{
+                display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
+                padding: '0.25rem 0.75rem', borderRadius: '999px',
+                border: '1px solid rgba(250,204,21,0.35)',
+                background: 'rgba(250,204,21,0.14)', color: '#fde047', fontWeight: 800
+              }}>✅ Shipped</span>
               <h3 style={{ margin: 0, fontWeight: 900 }}>v3.7.0 — Globals, Lexical Closures &amp; Systems Control</h3>
             </div>
             <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
@@ -85,7 +100,7 @@ export default function Roadmap(): React.JSX.Element {
                 border: '1px solid rgba(148,163,184,0.20)',
                 background: 'rgba(148,163,184,0.10)', color: '#cbd5e1', fontWeight: 800
               }}>🔭 Next</span>
-              <h3 style={{ margin: 0, fontWeight: 900 }}>v3.8+ — Unboxed Structs, Typed Arrays &amp; Full LSP Diagnostics</h3>
+              <h3 style={{ margin: 0, fontWeight: 900 }}>v3.9+ — Unboxed Structs, Typed Arrays &amp; Full LSP Diagnostics</h3>
             </div>
             <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
               Token-stream recursive-descent AST frontend, closures capturing outer locals, unboxed mixed-type structs in Cranelift, call-argument type checking, and deterministic resource drops.
