@@ -5,7 +5,7 @@ title: What Can Mellow Do?
 
 # What Can Mellow Do
 
-MellowLang 3.9.1 delivers upgraded AI Compact Mode (`.mai` dynamic buffers, exact source maps, safe `K`/`Z` continuations, BPE token compaction, and 4 new shorthands), native developer tooling (`mellow lsp`, `mellow test [--json]`, `mellow check --json`), Human Clean `end` (`let`/`const`/`function`, shorthand `fn`), lexical closures, global `const`/`let` access, `mellow fmt`, caret syntax diagnostics, Cranelift JIT/AOT compilation, and built-in `mellow update`.
+MellowLang 3.10.0 delivers upgraded AI Compact Mode (`.mai` dynamic buffers, exact source maps, safe `K`/`Z` continuations, BPE token compaction, and 4 new shorthands), native developer tooling (`mellow lsp`, `mellow test [--json]`, `mellow check --json`), Human Clean `end` (`let`/`const`/`function`, shorthand `fn`), lexical closures, global `const`/`let` access, `mellow fmt`, caret syntax diagnostics, Cranelift JIT/AOT compilation, and built-in `mellow update`.
 
 ## Core Scripts
 

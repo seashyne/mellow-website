@@ -12,7 +12,7 @@ export default function Roadmap(): React.JSX.Element {
             🗺️ Roadmap
           </Heading>
           <p className={styles.pageLead}>
-            MellowLang 3.9.1 upgrades AI Compact Mode (<code>.mai</code> / <code>@mai1</code>) with dynamic buffers, exact source maps, safe <code>K</code>/<code>Z</code> continuations, BPE token compaction, and 4 new shorthands on top of v3.9.0 native tooling (<code>lsp</code>, <code>test</code>, <code>check --json</code>).
+            MellowLang 3.10.0 adds functional list pipelines (<code>.map</code>, <code>.filter</code>, <code>.fold</code>, <code>.sum</code>), LSP Tier-2 navigation (<code>hover</code> + <code>go-to-definition</code>) with VS Code <code>.mai</code> highlighting, and column-accurate + import-aware <code>.mai</code> source maps.
           </p>
         </div>
 
@@ -25,6 +25,21 @@ export default function Roadmap(): React.JSX.Element {
                 border: '1px solid rgba(74,222,128,0.35)',
                 background: 'rgba(74,222,128,0.14)', color: '#86efac', fontWeight: 800
               }}>✅ Current</span>
+              <h3 style={{ margin: 0, fontWeight: 900 }}>v3.10.0 — Functional Pipelines, LSP Hover/Definition &amp; Column <code>.mai</code> Maps</h3>
+            </div>
+            <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
+              Added <code>.map()</code>, <code>.filter()</code>, <code>.fold()</code>/<code>.reduce()</code>, and <code>.sum()</code> list pipelines; <code>mellow lsp</code> <code>hover</code> and <code>go-to-definition</code> across <code>.mellow</code> and <code>.mai</code>; VS Code <code>@mai1</code> syntax highlighting; and column-accurate + package-import-aware <code>.mai</code> source maps.
+            </p>
+          </div>
+
+          <div className={styles.card}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
+              <span style={{
+                display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
+                padding: '0.25rem 0.75rem', borderRadius: '999px',
+                border: '1px solid rgba(250,204,21,0.35)',
+                background: 'rgba(250,204,21,0.14)', color: '#fde047', fontWeight: 800
+              }}>✅ Shipped</span>
               <h3 style={{ margin: 0, fontWeight: 900 }}>v3.9.1 — AI Compact Mode (<code>.mai</code>) Upgrade</h3>
             </div>
             <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
@@ -130,7 +145,7 @@ export default function Roadmap(): React.JSX.Element {
                 border: '1px solid rgba(148,163,184,0.20)',
                 background: 'rgba(148,163,184,0.10)', color: '#cbd5e1', fontWeight: 800
               }}>🔭 Next</span>
-              <h3 style={{ margin: 0, fontWeight: 900 }}>v3.10+ — Unboxed Structs, Typed Arrays &amp; Go-to-Definition LSP</h3>
+              <h3 style={{ margin: 0, fontWeight: 900 }}>v3.11+ — Static Call Typechecking, Unboxed Structs &amp; Typed Arrays</h3>
             </div>
             <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
               Token-stream recursive-descent AST frontend, closures capturing outer locals, unboxed mixed-type structs in Cranelift, call-argument type checking, and deterministic resource drops.

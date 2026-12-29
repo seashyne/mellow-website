@@ -224,7 +224,7 @@ export default function Playground(): React.JSX.Element {
           <div className={styles.infoContent}>
             <strong>Runs locally:</strong> Code is executed by the Browser Core Runtime and is not uploaded.
             The browser runtime covers the Frozen Mellow 2.9 Core Profile and selected in-memory helpers.
-            Install MellowLang 3.9.1 for the native C VM, Cranelift JIT/AOT compiler, native <code>mellow lsp</code>, zero-Python <code>mellow test</code>, <code>mellow check --json</code>, dual Human/AI syntax (<code>.mellow</code> &amp; <code>.mai</code> with dynamic buffers, source maps &amp; shorthands), lexical closures, global <code>const</code>/<code>let</code> access, <code>mellow fmt</code>, and caret diagnostics.
+            Install MellowLang 3.10.0 for the native C VM, Cranelift JIT/AOT compiler, native <code>mellow lsp</code>, zero-Python <code>mellow test</code>, <code>mellow check --json</code>, dual Human/AI syntax (<code>.mellow</code> &amp; <code>.mai</code> with dynamic buffers, source maps &amp; shorthands), lexical closures, global <code>const</code>/<code>let</code> access, <code>mellow fmt</code>, and caret diagnostics.
           </div>
           <a
             href="/docs/intro/installation"

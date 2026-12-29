@@ -6,7 +6,7 @@ import Heading from '@theme/Heading';
 import styles from './release-pipeline.module.css';
 
 const SOURCE_REPO = 'https://github.com/seashyne/mellow-programming-language';
-const LATEST_BRANCH = 'https://github.com/seashyne/mellow-programming-language/releases/tag/v3.9.1';
+const LATEST_BRANCH = 'https://github.com/seashyne/mellow-programming-language/releases/tag/v3.10.0';
 const REGISTRY_URL = 'https://mellow-public-registry.jirayut-wh.workers.dev/packages';
 
 const STAGES = [
@@ -57,8 +57,8 @@ const TIMELINE = [
 
 const ARTIFACTS = [
   {
-    title: 'MellowLang 3.9.1',
-    text: 'AI Compact Mode upgrade (dynamic buffers, exact .mai source maps, safe K/Z continuations, 4 new shorthands, BPE token compaction) plus native lsp, test, and check --json.',
+    title: 'MellowLang 3.10.0',
+    text: 'Functional list pipelines (.map/.filter/.fold/.sum), LSP hover & go-to-definition across .mellow/.mai, VS Code @mai1 grammar, and column-accurate + import-aware .mai source maps.',
   },
   {
     title: 'Public package registry',
@@ -118,7 +118,7 @@ export default function ReleasePipeline(): React.JSX.Element {
 
             <aside className={styles.summaryPanel} aria-label="Release status summary">
               <div className={styles.panelHead}>
-                <strong>MellowLang 3.9.1</strong>
+                <strong>MellowLang 3.10.0</strong>
                 <span className={styles.status}>Current</span>
               </div>
               <ul className={styles.checkList}>
