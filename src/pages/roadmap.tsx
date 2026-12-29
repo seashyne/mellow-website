@@ -12,7 +12,7 @@ export default function Roadmap(): React.JSX.Element {
             🗺️ Roadmap
           </Heading>
           <p className={styles.pageLead}>
-            MellowLang 3.9.0 ships native developer tooling (<code>mellow lsp</code>, <code>mellow test</code>, and <code>mellow check --json</code>) alongside Dual Syntax (<code>function</code> + <code>@mai1</code>) on the shared C compiler, VM, and Cranelift backend.
+            MellowLang 3.9.1 upgrades AI Compact Mode (<code>.mai</code> / <code>@mai1</code>) with dynamic buffers, exact source maps, safe <code>K</code>/<code>Z</code> continuations, BPE token compaction, and 4 new shorthands on top of v3.9.0 native tooling (<code>lsp</code>, <code>test</code>, <code>check --json</code>).
           </p>
         </div>
 
@@ -25,6 +25,21 @@ export default function Roadmap(): React.JSX.Element {
                 border: '1px solid rgba(74,222,128,0.35)',
                 background: 'rgba(74,222,128,0.14)', color: '#86efac', fontWeight: 800
               }}>✅ Current</span>
+              <h3 style={{ margin: 0, fontWeight: 900 }}>v3.9.1 — AI Compact Mode (<code>.mai</code>) Upgrade</h3>
+            </div>
+            <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
+              Dynamic <code>FmtBuf</code> buffers, exact <code>decoded_line → ai_line</code> source maps across <code>check --json</code>/<code>lsp</code>/runtime, safe <code>K</code>/<code>Z</code> continuations, BPE token compaction (<code>-15.3%</code> tokens on Qwen2.5-Coder), and 4 new shorthands (<code>I ... as ...</code>, <code>F/EF ...=&gt;...</code>, <code>(x)=&gt;body</code>, inline <code>#</code> comments).
+            </p>
+          </div>
+
+          <div className={styles.card}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
+              <span style={{
+                display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
+                padding: '0.25rem 0.75rem', borderRadius: '999px',
+                border: '1px solid rgba(250,204,21,0.35)',
+                background: 'rgba(250,204,21,0.14)', color: '#fde047', fontWeight: 800
+              }}>✅ Shipped</span>
               <h3 style={{ margin: 0, fontWeight: 900 }}>v3.9.0 — Native Tooling Suite (<code>lsp</code>, <code>test</code>, <code>check --json</code>)</h3>
             </div>
             <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
