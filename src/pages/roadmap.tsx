@@ -12,7 +12,7 @@ export default function Roadmap(): React.JSX.Element {
             🗺️ Roadmap
           </Heading>
           <p className={styles.pageLead}>
-            MellowLang 3.10.0 adds functional list pipelines (<code>.map</code>, <code>.filter</code>, <code>.fold</code>, <code>.sum</code>), LSP Tier-2 navigation (<code>hover</code> + <code>go-to-definition</code>) with VS Code <code>.mai</code> highlighting, and column-accurate + import-aware <code>.mai</code> source maps.
+            MellowLang 3.11.0 ships default-deny dynamic FFI (<code>--allow-ffi</code>), exact 128-bit decimal money arithmetic, 16 KiB incremental JSONL/CSV streaming, SQLite mutating <code>PRAGMA</code> protection, overflow-checked ledger math, and HTTP server hardening on top of v3.10.0 functional pipelines &amp; LSP navigation.
           </p>
         </div>
 
@@ -25,6 +25,21 @@ export default function Roadmap(): React.JSX.Element {
                 border: '1px solid rgba(74,222,128,0.35)',
                 background: 'rgba(74,222,128,0.14)', color: '#86efac', fontWeight: 800
               }}>✅ Current</span>
+              <h3 style={{ margin: 0, fontWeight: 900 }}>v3.11.0 — Security, Exact 128-Bit Money &amp; Streaming Hardening</h3>
+            </div>
+            <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
+              Default-deny FFI (<code>--allow-ffi</code>), portable 128-bit exact decimal money with scale-preserving <code>money_quantize</code>, 16 KiB incremental JSONL/CSV streaming, SQLite mutating <code>PRAGMA</code> blocking, overflow-checked ledger postings, and HTTP server/network boundary hardening.
+            </p>
+          </div>
+
+          <div className={styles.card}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
+              <span style={{
+                display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
+                padding: '0.25rem 0.75rem', borderRadius: '999px',
+                border: '1px solid rgba(250,204,21,0.35)',
+                background: 'rgba(250,204,21,0.14)', color: '#fde047', fontWeight: 800
+              }}>✅ Shipped</span>
               <h3 style={{ margin: 0, fontWeight: 900 }}>v3.10.0 — Functional Pipelines, LSP Hover/Definition &amp; Column <code>.mai</code> Maps</h3>
             </div>
             <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
@@ -145,7 +160,7 @@ export default function Roadmap(): React.JSX.Element {
                 border: '1px solid rgba(148,163,184,0.20)',
                 background: 'rgba(148,163,184,0.10)', color: '#cbd5e1', fontWeight: 800
               }}>🔭 Next</span>
-              <h3 style={{ margin: 0, fontWeight: 900 }}>v3.11+ — Static Call Typechecking, Unboxed Structs &amp; Typed Arrays</h3>
+              <h3 style={{ margin: 0, fontWeight: 900 }}>v3.12+ — Static Call Typechecking, Unboxed Structs &amp; Typed Arrays</h3>
             </div>
             <p style={{ marginTop: '0.75rem', color: '#94a3b8', lineHeight: 1.7 }}>
               Token-stream recursive-descent AST frontend, closures capturing outer locals, unboxed mixed-type structs in Cranelift, call-argument type checking, and deterministic resource drops.

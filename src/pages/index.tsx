@@ -87,16 +87,16 @@ const USE_CASE_LIST: UseCaseItem[] = [
   },
 ];
 
-const LATEST_VERSION = 'v3.10.0';
-const CURRENT_PROFILE = 'Mellow 3.10.0 · Pipelines + LSP Navigation';
+const LATEST_VERSION = 'v3.11.0';
+const CURRENT_PROFILE = 'Mellow 3.11.0 · Hardened Native Runtime + Dual Syntax';
 const SOURCE_REPO = 'https://github.com/seashyne/mellow-programming-language';
-const LATEST_BRANCH = 'https://github.com/seashyne/mellow-programming-language/releases/tag/v3.10.0';
+const LATEST_BRANCH = 'https://github.com/seashyne/mellow-programming-language/releases/tag/v3.11.0';
 const PACKAGE_REGISTRY = 'https://mellow-public-registry.jirayut-wh.workers.dev/packages';
 const PROOF_ITEMS: ProofItem[] = [
   { value: '1.06×', label: 'mod_chain vs Rust -O' },
   { value: '16.7 KB', label: 'Native AOT binary' },
   { value: '0 Py', label: 'Zero Python required' },
-  { value: '320 pass', label: 'Native parity tests' },
+  { value: '336 pass', label: 'Native parity tests' },
 ];
 const RELEASE_ITEMS: ReleaseItem[] = [
   {
@@ -124,7 +124,7 @@ const RELEASE_ITEMS: ReleaseItem[] = [
 const QUICK_STEPS = [
   {
     title: 'Clone the source',
-    text: 'Grab MellowLang 3.10.0 directly from the main repository.',
+    text: 'Grab MellowLang 3.11.0 directly from the main repository.',
     code: 'git clone https://github.com/seashyne/mellow-programming-language.git',
   },
   {
@@ -218,7 +218,7 @@ export default function Home(): React.JSX.Element {
   return (
     <Layout
       title={`${siteConfig.title} - Clean end Native Language`}
-      description="MellowLang 3.10.0: Functional list pipelines (.map/.filter/.fold/.sum), LSP hover & go-to-definition, VS Code @mai1 highlighting, and column-accurate .mai source maps on Cranelift."
+      description="MellowLang 3.11.0: Hardened native runtime (--allow-ffi, 128-bit decimal money, 16 KiB streaming data, ledger & HTTP hardening), functional list pipelines, and LSP hover/definition on Cranelift."
     >
       <header className={clsx('hero hero--dark', styles.heroBanner)}>
         <div className={styles.heroInner}>
@@ -232,7 +232,7 @@ export default function Home(): React.JSX.Element {
             </Heading>
 
             <p className={clsx('hero__subtitle', styles.heroSubtitle)}>
-              MellowLang 3.10.0 ships functional list pipelines (<code>.map</code>, <code>.filter</code>, <code>.fold</code>, <code>.sum</code>), LSP <code>hover</code> &amp; <code>go-to-definition</code> across <code>.mellow</code> and <code>.mai</code>, and column-accurate <code>.mai</code> source maps.
+              MellowLang 3.11.0 hardens the native runtime (<code>--allow-ffi</code>, exact 128-bit decimal money, 16 KiB streaming JSONL/CSV, SQLite &amp; ledger safety) alongside functional pipelines and LSP navigation.
             </p>
 
             <p className={styles.heroDescription}>
@@ -342,7 +342,7 @@ mellow check --strict examples/quickstart.mellow`}</code>
         <section className={styles.releaseBand}>
           <div className="container">
             <div className={styles.releaseHeader}>
-              <span>Mellow 3.10.0</span>
+              <span>Mellow 3.11.0</span>
               <Heading as="h2">Permanent Clean <code>end</code> Canonical Syntax</Heading>
               <p>
                 <code>mellow check --strict</code> enforces <code>let</code> / <code>const</code>, <code>fn</code>, clean <code>end</code> blocks (no <code>:</code>, <code>then</code>, or <code>do</code>), and <code>#</code> comments everywhere while legacy syntax stays runnable via <code>mellow run</code>.
@@ -469,7 +469,7 @@ mellow doctor`}</code>
                 <div className={styles.statsCard}>
                   <div className={styles.statItem}>
                     <span className={styles.statNumber} style={{ color: '#fbbf24' }}>
-                      v3.10.0
+                      v3.11.0
                     </span>
                     <span className={styles.statLabel}>Current Release</span>
                   </div>
